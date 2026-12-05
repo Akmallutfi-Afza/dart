@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Cheat Sheet Terminal DPPB</title>
+<style>
+@page { size: A4; margin: 14mm 12mm 15mm 12mm; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 10.2pt; line-height: 1.5; color: #1e293b;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+h1,h2,h3,h4 { margin: 0; line-height: 1.25; }
+p { margin: 5px 0 8px; }
+ul, ol { margin: 5px 0 9px; padding-left: 20px; }
+li { margin: 2px 0; }
+b, strong { color: #0f172a; }
+code.inline {
+  font-family: "Cascadia Code", Consolas, monospace; font-size: 8.9pt;
+  background: #eef2ff; color: #3730a3; padding: 1px 5px; border-radius: 4px;
+}
+.cover {
+  page-break-after: always; height: 267mm; border-radius: 16px;
+  background: linear-gradient(145deg, #07111f 0%, #0f2a4a 55%, #0e7490 100%);
+  color: #fff; padding: 30mm 20mm; position: relative; overflow: hidden;
+}
+.cover:before {
+  content: ""; position: absolute; width: 430px; height: 430px;
+  border-radius: 50%; right: -170px; top: -160px;
+  background: radial-gradient(circle, rgba(34,211,238,.30), transparent 70%);
+}
+.cover:after {
+  content: ""; position: absolute; width: 320px; height: 320px;
+  border-radius: 50%; left: -140px; bottom: -130px;
+  background: radial-gradient(circle, rgba(59,130,246,.28), transparent 70%);
+}
+.cover .kicker { font-size: 9.5pt; letter-spacing: 4px; text-transform: uppercase; color: #67e8f9; }
+.cover h1 { font-size: 32pt; margin: 12px 0 4px; letter-spacing: -1px; }
+.cover h1 span { color: #67e8f9; }
+.cover .subtitle { font-size: 13.5pt; color: #dbeafe; margin-top: 10px; max-width: 145mm; }
+.cover .line { width: 90px; height: 5px; background: #22d3ee; border-radius: 3px; margin: 24px 0; }
+.cover .meta { position: absolute; bottom: 26mm; left: 20mm; right: 20mm; font-size: 9.5pt; color: #bfdbfe; }
+.cover .meta b { color: #fff; }
+.cover .badges { margin-top: 28px; }
+.cover .badge {
+  display: inline-block; border: 1px solid rgba(255,255,255,.35);
+  background: rgba(255,255,255,.08); color: #e0f2fe;
+  padding: 6px 12px; border-radius: 999px; font-size: 8.8pt; margin: 0 6px 6px 0;
+}
+.intro { page-break-after: always; }
+.intro h2 { font-size: 20pt; color: #0f172a; margin-bottom: 4px; }
+.intro .lead { color: #475569; margin-bottom: 12px; }
+.toc-item {
+  display: flex; align-items: center; gap: 12px; padding: 6px 9px;
+  border-bottom: 1px dashed #cbd5e1;
+}
+.toc-item .num {
+  width: 28px; height: 28px; border-radius: 8px; background: #0e7490;
+  color: #fff; font-weight: 700; font-size: 8.8pt; display: flex;
+  align-items: center; justify-content: center; flex: none;
+}
+.toc-item .t { font-weight: 600; color: #0f172a; }
+.toc-item .d { color: #64748b; font-size: 8.9pt; }
+h3.sub {
+  font-size: 13.4pt; color: #0f172a; margin: 18px 0 7px;
+  border-left: 5px solid #0e7490; padding-left: 9px;
+  page-break-after: avoid; break-after: avoid;
+}
+h4.mini { font-size: 10.6pt; color: #155e75; margin: 11px 0 4px; page-break-after: avoid; break-after: avoid; }
+.code-wrap {
+  margin: 7px 0 11px; border-radius: 9px; overflow: hidden;
+  border: 1px solid #1e293b; background: #0f172a;
+}
+.code-cap {
+  background: #1e293b; color: #94a3b8; font-family: Consolas, monospace;
+  font-size: 8pt; padding: 4px 11px; border-bottom: 1px solid #334155;
+  page-break-after: avoid; break-after: avoid;
+}
+pre.code {
+  margin: 0; padding: 10px 12px; background: #0f172a; color: #e2e8f0;
+  font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+  font-size: 8.3pt; line-height: 1.48; white-space: pre-wrap; word-break: break-word;
+  orphans: 4; widows: 4;
+}
+table {
+  width: 100%; border-collapse: collapse; margin: 6px 0 12px;
+  font-size: 9.1pt;
+}
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; break-inside: avoid; }
+th {
+  background: #e2e8f0; color: #0f172a; text-align: left;
+  padding: 5px 7px; border: 1px solid #cbd5e1; font-size: 8.8pt;
+}
+td { padding: 5px 7px; border: 1px solid #cbd5e1; vertical-align: top; }
+td:first-child { width: 36%; }
+table.compact { font-size: 8.9pt; }
+table.compact td, table.compact th { padding: 3.5px 7px; }
+tr:nth-child(even) td { background: #f8fafc; }
+.note {
+  padding: 8px 12px; margin: 8px 0 12px; border-radius: 0 7px 7px 0;
+  font-size: 9.3pt; page-break-inside: avoid;
+}
+.note.info { background: #eff6ff; border-left: 4px solid #2563eb; }
+.note.tip { background: #f0fdf4; border-left: 4px solid #16a34a; }
+.note.warn { background: #fff7ed; border-left: 4px solid #ea580c; }
+.note.key { background: #f5f3ff; border-left: 4px solid #7c3aed; }
+.steps { counter-reset: step; margin: 6px 0 12px; padding: 0; list-style: none; }
+.steps li {
+  counter-increment: step; position: relative; padding: 5px 8px 5px 38px;
+  margin: 4px 0; background: #f8fafc; border: 1px solid #e2e8f0;
+  border-radius: 7px; page-break-inside: avoid;
+}
+.steps li:before {
+  content: counter(step); position: absolute; left: 8px; top: 5px;
+  width: 21px; height: 21px; border-radius: 50%; background: #0e7490;
+  color: #fff; font-size: 8.5pt; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.footer-note { margin-top: 14px; border-top: 2px solid #e2e8f0; padding-top: 8px; color: #64748b; font-size: 8.6pt; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="kicker">Cheat Sheet Ujian Live Coding</div>
+  <h1>Terminal &amp; <span>Flutter CLI</span></h1>
+  <div class="subtitle">Perintah yang benar-benar dipakai di praktikum DPPB Modul 1&ndash;11, lengkap dengan fungsi, urutan pemakaian, dan solusi error umum.</div>
+  <div class="line"></div>
+  <div class="badges">
+    <span class="badge">Windows PowerShell</span>
+    <span class="badge">Flutter</span>
+    <span class="badge">Dart CLI</span>
+    <span class="badge">Copy-paste siap</span>
+  </div>
+  <div class="meta">
+    <b>Mata Kuliah:</b> Dasar Pemrograman Perangkat Bergerak (DPPB)<br>
+    <b>Fokus:</b> perintah yang perlu diketik saat praktikum dan ujian<br>
+    <b>Disusun dari:</b> README dan struktur proyek Modul 1&ndash;11
+  </div>
+</section>
+
+<section class="intro">
+  <h2>Isi &amp; Cara Pakai</h2>
+  <div class="lead">Semua perintah dijalankan di <b>PowerShell</b> pada Windows. Ganti teks dalam tanda kurung siku dengan nama project atau file milikmu.</div>
+
+<div class="toc-item"><div class="num">1</div><div><div class="t">Cek lingkungan</div><div class="d">flutter doctor, devices, versi, PATH</div></div></div>
+<div class="toc-item"><div class="num">2</div><div><div class="t">Membuat proyek</div><div class="d">flutter create, dart create, masuk folder</div></div></div>
+<div class="toc-item"><div class="num">3</div><div><div class="t">Menjalankan Flutter</div><div class="d">flutter run, pilih device, pilih entrypoint</div></div></div>
+<div class="toc-item"><div class="num">4</div><div><div class="t">Menjalankan Dart CLI</div><div class="d">dart run untuk Modul 1&ndash;4</div></div></div>
+<div class="toc-item"><div class="num">5</div><div><div class="t">Dependency &amp; asset</div><div class="d">flutter pub add, pubspec, folder assets</div></div></div>
+<div class="toc-item"><div class="num">6</div><div><div class="t">Build aplikasi</div><div class="d">APK, AAB, web, Windows</div></div></div>
+<div class="toc-item"><div class="num">7</div><div><div class="t">Bersih-bersih &amp; error</div><div class="d">flutter clean, cache, port, lock</div></div></div>
+<div class="toc-item"><div class="num">8</div><div><div class="t">Peta per modul</div><div class="d">command utama tiap modul praktikum</div></div></div>
+<div class="toc-item"><div class="num">9</div><div><div class="t">Urutan live coding</div><div class="d">copy-paste dari nol sampai jalan</div></div></div>
+<div class="toc-item"><div class="num">10</div><div><div class="t">Error umum &rarr; solusi</div><div class="d">pesan error yang sering muncul</div></div></div>
+
+<div class="note tip" style="margin-top:14px;">
+  <b>Aturan aman:</b> command Flutter harus dijalankan dari <b>root project</b> (folder yang punya <code class="inline">pubspec.yaml</code>).
+  Kalau terminal menampilkan <code class="inline">No pubspec.yaml file found</code>, berarti kamu berada di folder yang salah.
+</div>
+<div class="note info">
+  <b>Konvensi:</b> <code class="inline">#</code> adalah komentar (jangan diketik). Teks <code class="inline">&lt;nama&gt;</code> adalah placeholder.
+  Di PowerShell, gunakan <code class="inline">cd</code> untuk pindah folder dan <code class="inline">Get-ChildItem</code> (atau <code class="inline">dir</code>) untuk melihat isi folder.
+</div>
+<div class="footer-note">
+  Cheat Sheet Terminal DPPB Modul 1&ndash;11 &middot; disusun dari README dan struktur proyek praktikum.
+  Fokus: perintah yang perlu diketik, bukan teori. Simpan file ini di samping cheat sheet kode.
+</div>
+</section>
+<h3 class="sub">1. Cek lingkungan sebelum mulai</h3>
+<p>Langkah ini memastikan Flutter, Dart, dan device benar-benar siap. Jangan langsung <code class="inline">flutter run</code> sebelum tahu device apa yang tersedia.</p>
+<div class="code-wrap"><div class="code-cap">Cek versi, kesehatan Flutter, dan device</div><pre class="code">flutter<span style="color: #F8F8F2"> </span>--version
+dart<span style="color: #F8F8F2"> </span>--version
+flutter<span style="color: #F8F8F2"> </span>doctor
+flutter<span style="color: #F8F8F2"> </span>doctor<span style="color: #F8F8F2"> </span>-v
+flutter<span style="color: #F8F8F2"> </span>devices
+flutter<span style="color: #F8F8F2"> </span>emulators
+</pre></div><table class=""><thead><tr><th>Command</th><th>Fungsi</th><th>Kapan dipakai</th></tr></thead><tbody><tr><td><code class='inline'>flutter --version</code></td><td>Menampilkan versi Flutter, Dart, dan channel.</td><td>Awal praktikum; memastikan Flutter terbaca.</td></tr><tr><td><code class='inline'>dart --version</code></td><td>Menampilkan versi Dart SDK.</td><td>Sebelum menjalankan kode CLI Modul 1&ndash;4.</td></tr><tr><td><code class='inline'>flutter doctor</code></td><td>Ringkasan kesehatan instalasi (Android, web, IDE).</td><td>Saat ada error aneh atau build gagal.</td></tr><tr><td><code class='inline'>flutter doctor -v</code></td><td>Detail lengkap plus path SDK dan JDK.</td><td>Saat perlu mencari penyebab error.</td></tr><tr><td><code class='inline'>flutter devices</code></td><td>Daftar device yang bisa dipakai (<i>edge</i>, <i>chrome</i>, <i>windows</i>).</td><td>Sebelum <code class='inline'>flutter run</code>; untuk tahu ID device.</td></tr><tr><td><code class='inline'>flutter emulators</code></td><td>Daftar emulator Android yang tersedia.</td><td>Kalau ingin menjalankan emulator.</td></tr><tr><td><code class='inline'>where flutter</code></td><td>Menampilkan lokasi <code class='inline'>flutter.exe</code>.</td><td>Kalau perintah <code class='inline'>flutter</code> tidak dikenali.</td></tr><tr><td><code class='inline'>where dart</code></td><td>Menampilkan lokasi <code class='inline'>dart.exe</code>.</td><td>Sama, untuk memastikan PATH benar.</td></tr></tbody></table><div class="note warn"><b>Masalah PATH</b><br>Kalau <code class='inline'>flutter</code> tidak dikenali, tutup lalu buka ulang terminal. Jika tetap gagal, tambahkan folder <code class='inline'>flutter\bin</code> ke <b>Environment Variables &rarr; Path</b>, lalu buka terminal baru.</div><h4 class="mini">Menjalankan emulator Android</h4><div class="code-wrap"><div class="code-cap">Lihat lalu jalankan emulator</div><pre class="code">flutter<span style="color: #F8F8F2"> </span>emulators
+flutter<span style="color: #F8F8F2"> </span>emulators<span style="color: #F8F8F2"> </span>--launch<span style="color: #F8F8F2"> </span>&lt;id_emulator&gt;
+</pre></div><div class="note tip"><b>Praktis</b><br>Contoh: <code class='inline'>flutter emulators --launch Pixel_7_API_34</code>. Untuk praktikum DPPB, cara paling cepat biasanya langsung <code class='inline'>flutter run -d edge</code> tanpa emulator.</div><h3 class="sub">2. Membuat proyek baru</h3><h4 class="mini">2.1 Proyek Flutter</h4><div class="code-wrap"><div class="code-cap">Buat proyek Flutter lalu masuk folder</div><pre class="code">flutter<span style="color: #F8F8F2"> </span>create<span style="color: #F8F8F2"> </span>nama_project
+<span style="color: #A6E22E">cd</span><span style="color: #F8F8F2"> </span>nama_project
+flutter<span style="color: #F8F8F2"> </span>pub<span style="color: #F8F8F2"> </span>get
+</pre></div><h4 class="mini">2.2 Proyek Flutter di folder yang sudah ada</h4><div class="code-wrap"><div class="code-cap">Generate proyek di folder saat ini</div><pre class="code">flutter<span style="color: #F8F8F2"> </span>create<span style="color: #F8F8F2"> </span>--project-name<span style="color: #F8F8F2"> </span>dppb_ujian<span style="color: #F8F8F2"> </span>--org<span style="color: #F8F8F2"> </span>com.afza<span style="color: #F8F8F2"> </span>.
+flutter<span style="color: #F8F8F2"> </span>pub<span style="color: #F8F8F2"> </span>get
+</pre></div><h4 class="mini">2.3 Proyek Dart CLI (Modul 1&ndash;4)</h4><div class="code-wrap"><div class="code-cap">Buat proyek Dart console</div><pre class="code">dart<span style="color: #F8F8F2"> </span>create<span style="color: #F8F8F2"> </span>-t<span style="color: #F8F8F2"> </span>console<span style="color: #F8F8F2"> </span>latihan_dart
+<span style="color: #A6E22E">cd</span><span style="color: #F8F8F2"> </span>latihan_dart
+dart<span style="color: #F8F8F2"> </span>run<span style="color: #F8F8F2"> </span>bin/latihan_dart.dart
+</pre></div><table class=""><thead><tr><th>Command / bagian</th><th>Fungsi</th><th>Catatan</th></tr></thead><tbody><tr><td><code class='inline'>flutter create nama_project</code></td><td>Membuat folder proyek Flutter lengkap (android, web, lib, test).</td><td>Nama folder = nama project.</td></tr><tr><td><code class='inline'>--project-name</code></td><td>Menentukan nama package saat generate di folder yang sudah ada.</td><td>Huruf kecil, angka, underscore.</td></tr><tr><td><code class='inline'>--org com.afza</code></td><td>Menentukan application ID / package Android.</td><td>Contoh: <code class='inline'>com.afza.dppb_ujian</code>.</td></tr><tr><td><code class='inline'>.</code> (titik)</td><td>Menjalankan generate di folder saat ini.</td><td>Folder sebaiknya kosong.</td></tr><tr><td><code class='inline'>dart create -t console</code></td><td>Membuat proyek Dart CLI dengan folder <code class='inline'>bin/</code>.</td><td>Cocok untuk Modul 1&ndash;4.</td></tr><tr><td><code class='inline'>cd nama_project</code></td><td>Masuk ke folder proyek.</td><td>Wajib sebelum <code class='inline'>pub get</code> / <code class='inline'>run</code>.</td></tr><tr><td><code class='inline'>flutter pub get</code></td><td>Mengunduh dependency dan menyiapkan package.</td><td>Wajib setelah clone / ubah pubspec.</td></tr></tbody></table><div class="note warn"><b>Aturan nama</b><br>Nama project <b>tidak boleh</b> mengandung spasi, huruf besar, atau tanda hubung. Gunakan huruf kecil dan underscore, misalnya <code class='inline'>tes_akhir_11_707012500064</code>.</div><h3 class="sub">3. Menjalankan aplikasi Flutter</h3><div class="code-wrap"><div class="code-cap">Jalankan di device default atau pilih device</div><pre class="code">flutter<span style="color: #F8F8F2"> </span>pub<span style="color: #F8F8F2"> </span>get
+flutter<span style="color: #F8F8F2"> </span>run
+flutter<span style="color: #F8F8F2"> </span>run<span style="color: #F8F8F2"> </span>-d<span style="color: #F8F8F2"> </span>edge
+flutter<span style="color: #F8F8F2"> </span>run<span style="color: #F8F8F2"> </span>-d<span style="color: #F8F8F2"> </span>chrome
+flutter<span style="color: #F8F8F2"> </span>run<span style="color: #F8F8F2"> </span>-d<span style="color: #F8F8F2"> </span>windows
+</pre></div><h4 class="mini">Memilih file entrypoint (satu project, banyak main)</h4><div class="code-wrap"><div class="code-cap">Flag -t untuk memilih main.dart</div><pre class="code">flutter<span style="color: #F8F8F2"> </span>run<span style="color: #F8F8F2"> </span>-t<span style="color: #F8F8F2"> </span>lib/main.dart
+flutter<span style="color: #F8F8F2"> </span>run<span style="color: #F8F8F2"> </span>-t<span style="color: #F8F8F2"> </span>lib/tugas_praktikum/main.dart
+flutter<span style="color: #F8F8F2"> </span>run<span style="color: #F8F8F2"> </span>-t<span style="color: #F8F8F2"> </span>lib/tes_akhir/main.dart
+flutter<span style="color: #F8F8F2"> </span>run<span style="color: #F8F8F2"> </span>-d<span style="color: #F8F8F2"> </span>edge<span style="color: #F8F8F2"> </span>-t<span style="color: #F8F8F2"> </span>lib/tes_akhir/main.dart
+</pre></div><table class=""><thead><tr><th>Command</th><th>Fungsi</th><th>Kapan dipakai</th></tr></thead><tbody><tr><td><code class='inline'>flutter run</code></td><td>Menjalankan aplikasi di device yang sedang aktif.</td><td>Kalau hanya ada satu device.</td></tr><tr><td><code class='inline'>flutter run -d edge</code></td><td>Menjalankan di Microsoft Edge (web).</td><td>Paling cepat di laptop praktikum.</td></tr><tr><td><code class='inline'>flutter run -d chrome</code></td><td>Menjalankan di Google Chrome.</td><td>Alternatif kalau Edge bermasalah.</td></tr><tr><td><code class='inline'>flutter run -d windows</code></td><td>Menjalankan sebagai aplikasi desktop Windows.</td><td>Kalau web bermasalah.</td></tr><tr><td><code class='inline'>-t lib/tes_akhir/main.dart</code></td><td>Menentukan file entrypoint selain <code class='inline'>lib/main.dart</code>.</td><td>Project Modul 7 yang punya beberapa main.</td></tr><tr><td><code class='inline'>--release</code></td><td>Mode release (lebih cepat, tanpa hot reload).</td><td>Uji performa / build final.</td></tr><tr><td><code class='inline'>--no-web-resources-cdn</code></td><td>Tidak mengambil resource web dari CDN.</td><td>Saat internet lambat / offline.</td></tr><tr><td><code class='inline'>--no-pub</code></td><td>Melewati <code class='inline'>pub get</code> otomatis.</td><td>Kalau dependency sudah siap.</td></tr><tr><td><code class='inline'>--web-port 8080</code></td><td>Menentukan port web.</td><td>Kalau port default bentrok.</td></tr></tbody></table><h4 class="mini">Shortcut saat flutter run aktif</h4><table class=""><thead><tr><th>Tombol</th><th>Fungsi</th></tr></thead><tbody><tr><td><code class='inline'>r</code></td><td>Hot reload: memuat ulang perubahan kode tanpa kehilangan state.</td></tr><tr><td><code class='inline'>R</code></td><td>Hot restart: restart aplikasi, state kembali ke awal.</td></tr><tr><td><code class='inline'>q</code></td><td>Keluar dari aplikasi dan menghentikan proses.</td></tr><tr><td><code class='inline'>d</code></td><td>Detach: aplikasi tetap jalan, terminal dilepas.</td></tr><tr><td><code class='inline'>h</code></td><td>Menampilkan bantuan semua shortcut.</td></tr></tbody></table><div class="note warn"><b>Sering keliru</b><br>Setelah mengubah <code class='inline'>pubspec.yaml</code>, menambah asset, atau mengganti dependency: <b>hentikan</b> proses (<code class='inline'>q</code>), lalu jalankan ulang <code class='inline'>flutter run</code>. Hot reload tidak cukup untuk perubahan pubspec/asset.</div><h3 class="sub">4. Menjalankan kode Dart CLI (Modul 1&ndash;4)</h3><div class="code-wrap"><div class="code-cap">Menjalankan file Dart langsung</div><pre class="code">dart<span style="color: #F8F8F2"> </span>run<span style="color: #F8F8F2"> </span>nama_file.dart
+dart<span style="color: #F8F8F2"> </span>run<span style="color: #F8F8F2"> </span>bin/latihan_dart.dart
+dart<span style="color: #F8F8F2"> </span>nama_file.dart
+</pre></div><div class="code-wrap"><div class="code-cap">Cek, rapikan, dan perbaiki kode Dart</div><pre class="code">dart<span style="color: #F8F8F2"> </span>analyze
+dart<span style="color: #F8F8F2"> </span>format<span style="color: #F8F8F2"> </span>.
+dart<span style="color: #F8F8F2"> </span>fix<span style="color: #F8F8F2"> </span>--apply
+</pre></div><table class=""><thead><tr><th>Command</th><th>Fungsi</th><th>Catatan</th></tr></thead><tbody><tr><td><code class='inline'>dart run nama_file.dart</code></td><td>Menjalankan file Dart dari folder saat ini.</td><td>Cara utama untuk Modul 1&ndash;4.</td></tr><tr><td><code class='inline'>dart run bin/latihan_dart.dart</code></td><td>Menjalankan entrypoint proyek hasil <code class='inline'>dart create</code>.</td><td>Sesuaikan nama file.</td></tr><tr><td><code class='inline'>dart nama_file.dart</code></td><td>Cara lama menjalankan file Dart.</td><td>Masih bisa, tapi <code class='inline'>dart run</code> lebih dianjurkan.</td></tr><tr><td><code class='inline'>dart analyze</code></td><td>Menganalisis error dan warning.</td><td>Sebelum mengumpulkan tugas.</td></tr><tr><td><code class='inline'>dart format .</code></td><td>Merapikan format seluruh file Dart di folder.</td><td>Titik berarti folder saat ini.</td></tr><tr><td><code class='inline'>dart fix --apply</code></td><td>Memperbaiki otomatis masalah yang bisa diperbaiki.</td><td>Setelah <code class='inline'>dart analyze</code>.</td></tr></tbody></table><div class="note key"><b>Batas Dart vs Flutter</b><br>Kalau file Dart mengimpor <code class='inline'>package:flutter/material.dart</code>, jalankan dengan <code class='inline'>flutter run</code>, bukan <code class='inline'>dart run</code>. <code class='inline'>dart run</code> hanya untuk kode Dart murni tanpa UI Flutter.</div><h3 class="sub">5. Dependency dan asset</h3><h4 class="mini">5.1 Menambah / menghapus package</h4><div class="code-wrap"><div class="code-cap">Kelola dependency lewat terminal</div><pre class="code">flutter<span style="color: #F8F8F2"> </span>pub<span style="color: #F8F8F2"> </span>add<span style="color: #F8F8F2"> </span>audioplayers<span style="color: #F8F8F2"> </span>video_player
+flutter<span style="color: #F8F8F2"> </span>pub<span style="color: #F8F8F2"> </span>add<span style="color: #F8F8F2"> </span>audioplayers:^6.1.0<span style="color: #F8F8F2"> </span>video_player:^2.9.2
+flutter<span style="color: #F8F8F2"> </span>pub<span style="color: #F8F8F2"> </span>remove<span style="color: #F8F8F2"> </span>audioplayers
+flutter<span style="color: #F8F8F2"> </span>pub<span style="color: #F8F8F2"> </span>get
+flutter<span style="color: #F8F8F2"> </span>pub<span style="color: #F8F8F2"> </span>upgrade
+flutter<span style="color: #F8F8F2"> </span>pub<span style="color: #F8F8F2"> </span>outdated
+</pre></div><table class=""><thead><tr><th>Command</th><th>Fungsi</th><th>Kapan dipakai</th></tr></thead><tbody><tr><td><code class='inline'>flutter pub add nama_package</code></td><td>Menambah dependency versi terbaru yang kompatibel.</td><td>Modul 11: audio/video.</td></tr><tr><td><code class='inline'>flutter pub add nama:^versi</code></td><td>Menambah dependency dengan versi tertentu.</td><td>Kalau butuh versi yang sama dengan modul.</td></tr><tr><td><code class='inline'>flutter pub remove nama</code></td><td>Menghapus dependency dari pubspec.</td><td>Saat package tidak dipakai.</td></tr><tr><td><code class='inline'>flutter pub get</code></td><td>Mengunduh semua dependency di pubspec.</td><td>Setelah clone / edit pubspec.</td></tr><tr><td><code class='inline'>flutter pub upgrade</code></td><td>Memperbarui dependency ke versi yang diizinkan.</td><td>Kalau ada bug package.</td></tr><tr><td><code class='inline'>flutter pub outdated</code></td><td>Melihat dependency yang sudah usang.</td><td>Cek versi, bukan wajib dipakai.</td></tr></tbody></table><h4 class="mini">5.2 Mendaftarkan folder asset</h4><div class="code-wrap"><div class="code-cap">Potongan pubspec.yaml</div><pre class="code">flutter:
+<span style="color: #F8F8F2">  </span>uses-material-design:<span style="color: #F8F8F2"> </span><span style="color: #A6E22E">true</span>
+<span style="color: #F8F8F2">  </span>assets:
+<span style="color: #F8F8F2">    </span>-<span style="color: #F8F8F2"> </span>assets/images/
+<span style="color: #F8F8F2">    </span>-<span style="color: #F8F8F2"> </span>assets/audio/
+<span style="color: #F8F8F2">    </span>-<span style="color: #F8F8F2"> </span>assets/video/
+</pre></div><table class=""><thead><tr><th>Lokasi file</th><th>Cara akses di kode</th></tr></thead><tbody><tr><td><code class='inline'>assets/images/terminal.png</code></td><td><code class='inline'>Image.asset('assets/images/terminal.png')</code></td></tr><tr><td><code class='inline'>assets/audio/indonesia_raya.mp3</code></td><td><code class='inline'>AssetSource('audio/indonesia_raya.mp3')</code> (audioplayers otomatis menambah <code class='inline'>assets/</code>)</td></tr><tr><td><code class='inline'>assets/video/panduan.mp4</code></td><td><code class='inline'>VideoPlayerController.asset('assets/video/panduan.mp4')</code></td></tr></tbody></table><div class="note warn"><b>Asset tidak terbaca</b><br>Setelah menambah asset: jalankan <code class='inline'>flutter pub get</code>, lalu <b>restart</b> aplikasi. Kalau muncul <code class='inline'>Unable to load asset</code>, cek tiga hal: nama folder di pubspec, lokasi file, dan indentasi YAML (harus 2 spasi di bawah <code class='inline'>flutter:</code>).</div><h3 class="sub">6. Build aplikasi</h3><div class="code-wrap"><div class="code-cap">Build ke berbagai target</div><pre class="code">flutter<span style="color: #F8F8F2"> </span>build<span style="color: #F8F8F2"> </span>apk<span style="color: #F8F8F2"> </span>--release
+flutter<span style="color: #F8F8F2"> </span>build<span style="color: #F8F8F2"> </span>apk<span style="color: #F8F8F2"> </span>--split-per-abi
+flutter<span style="color: #F8F8F2"> </span>build<span style="color: #F8F8F2"> </span>appbundle
+flutter<span style="color: #F8F8F2"> </span>build<span style="color: #F8F8F2"> </span>web
+flutter<span style="color: #F8F8F2"> </span>build<span style="color: #F8F8F2"> </span>windows
+</pre></div><table class=""><thead><tr><th>Command</th><th>Hasil</th><th>Lokasi output</th></tr></thead><tbody><tr><td><code class='inline'>flutter build apk --release</code></td><td>APK release untuk Android.</td><td><code class='inline'>build\app\outputs\flutter-apk\app-release.apk</code></td></tr><tr><td><code class='inline'>flutter build apk --split-per-abi</code></td><td>APK terpisah per arsitektur (lebih kecil).</td><td><code class='inline'>build\app\outputs\flutter-apk\</code></td></tr><tr><td><code class='inline'>flutter build appbundle</code></td><td>AAB untuk Google Play.</td><td><code class='inline'>build\app\outputs\bundle\release\app-release.aab</code></td></tr><tr><td><code class='inline'>flutter build web</code></td><td>Folder web siap deploy.</td><td><code class='inline'>build\web\</code></td></tr><tr><td><code class='inline'>flutter build windows</code></td><td>Aplikasi desktop Windows.</td><td><code class='inline'>build\windows\x64\runner\Release\</code></td></tr></tbody></table><div class="note info"><b>Build pertama</b><br>Build APK membutuhkan Android SDK dan JDK yang sehat. Cek dengan <code class='inline'>flutter doctor -v</code>. Build pertama bisa lama karena Gradle mengunduh komponen.</div><h3 class="sub">7. Bersih-bersih dan troubleshooting</h3><div class="code-wrap"><div class="code-cap">Reset build dan cek kualitas kode</div><pre class="code">flutter<span style="color: #F8F8F2"> </span>clean
+flutter<span style="color: #F8F8F2"> </span>pub<span style="color: #F8F8F2"> </span>get
+flutter<span style="color: #F8F8F2"> </span>pub<span style="color: #F8F8F2"> </span>cache<span style="color: #F8F8F2"> </span>repair
+flutter<span style="color: #F8F8F2"> </span>analyze
+flutter<span style="color: #F8F8F2"> </span><span style="color: #A6E22E">test</span>
+</pre></div><div class="code-wrap"><div class="code-cap">PowerShell: hapus cache lokal dan proses nyangkut</div><pre class="code"><span style="color: #A6E22E">Remove-Item</span> <span style="color: #F8F8F2">-Recurse</span> <span style="color: #F8F8F2">-Force</span> <span style="color: #F8F8F2">.dart_tool,</span> <span style="color: #F8F8F2">build</span>
+<span style="color: #A6E22E">Remove-Item</span> <span style="color: #F8F8F2">-Force</span> <span style="color: #F8F8F2">pubspec.lock</span>
+<span style="color: #A6E22E">Get-Process</span> <span style="color: #F8F8F2">dart,flutter</span> <span style="color: #F8F8F2">-ErrorAction</span> <span style="color: #F8F8F2">SilentlyContinue</span> <span style="color: #F8F8F2">|</span> <span style="color: #A6E22E">Stop-Process</span> <span style="color: #F8F8F2">-Force</span>
+</pre></div><div class="code-wrap"><div class="code-cap">PowerShell: cek port bentrok lalu ganti port</div><pre class="code"><span style="color: #F8F8F2">netstat</span> <span style="color: #F8F8F2">-ano</span> <span style="color: #F8F8F2">|</span> <span style="color: #F8F8F2">findstr</span> <span style="color: #F8F8F2">:8080</span>
+<span style="color: #F8F8F2">taskkill</span> <span style="color: #F8F8F2">/PID</span> <span style="color: #F8F8F2">1234</span> <span style="color: #F8F8F2">/F</span>
+<span style="color: #F8F8F2">flutter</span> <span style="color: #F8F8F2">run</span> <span style="color: #F8F8F2">-d</span> <span style="color: #F8F8F2">edge</span> <span style="color: #F8F8F2">--web-port</span> <span style="color: #F8F8F2">8081</span>
+</pre></div><table class=""><thead><tr><th>Command</th><th>Fungsi</th><th>Catatan</th></tr></thead><tbody><tr><td><code class='inline'>flutter clean</code></td><td>Menghapus folder <code class='inline'>build</code> dan <code class='inline'>.dart_tool</code>.</td><td>Tidak menghapus kode sumber.</td></tr><tr><td><code class='inline'>flutter pub get</code></td><td>Menyiapkan ulang dependency setelah clean.</td><td>Selalu jalankan setelah clean.</td></tr><tr><td><code class='inline'>flutter pub cache repair</code></td><td>Memperbaiki cache package yang rusak.</td><td>Kalau pub get gagal terus.</td></tr><tr><td><code class='inline'>flutter analyze</code></td><td>Cek error/warning seluruh proyek Flutter.</td><td>Sebelum mengumpulkan.</td></tr><tr><td><code class='inline'>flutter test</code></td><td>Menjalankan semua test.</td><td>Pastikan widget test lulus.</td></tr><tr><td><code class='inline'>flutter test test/widget_test.dart</code></td><td>Menjalankan satu file test.</td><td>Kalau ingin fokus satu test.</td></tr><tr><td><code class='inline'>Remove-Item -Recurse -Force .dart_tool, build</code></td><td>Menghapus cache secara manual (PowerShell).</td><td>Hati-hati: hanya folder cache.</td></tr><tr><td><code class='inline'>Remove-Item -Force pubspec.lock</code></td><td>Menghapus lockfile agar dependency di-resolve ulang.</td><td>Cadangan: commit/git dulu.</td></tr><tr><td><code class='inline'>Stop-Process -Force</code></td><td>Menghentikan proses Dart/Flutter yang nyangkut.</td><td>Tutup IDE dulu agar tidak bentrok.</td></tr><tr><td><code class='inline'>netstat -ano | findstr :8080</code></td><td>Mencari PID yang memakai port 8080.</td><td>Untuk error address already in use.</td></tr><tr><td><code class='inline'>taskkill /PID 1234 /F</code></td><td>Menghentikan proses dengan PID tertentu.</td><td>Ganti 1234 dengan PID hasil netstat.</td></tr><tr><td><code class='inline'>flutter run -d edge --web-port 8081</code></td><td>Menjalankan web di port lain.</td><td>Solusi cepat port bentrok.</td></tr></tbody></table><div class="note warn"><b>Startup lock</b><br>Untuk error <b>Waiting for another flutter command to release the startup lock</b>: tutup semua terminal/IDE yang menjalankan Flutter, lalu hapus file <code class='inline'>bin\cache\lockfile</code> di folder instalasi Flutter (lokasinya bisa dilihat dari <code class='inline'>where flutter</code>).</div><h3 class="sub">8. Peta command per modul</h3><table class=""><thead><tr><th>Modul</th><th>Jenis aplikasi</th><th>Command utama</th></tr></thead><tbody><tr><td>1 &ndash; 4</td><td>Dart CLI (tanpa UI)</td><td><code class='inline'>dart run nama_file.dart</code></td></tr><tr><td>6</td><td>Flutter dasar</td><td><code class='inline'>flutter pub get</code> &rarr; <code class='inline'>flutter run -d edge</code></td></tr><tr><td>7</td><td>Layout + asset gambar</td><td><code class='inline'>flutter pub get</code> &rarr; <code class='inline'>flutter run -d edge</code> (atau <code class='inline'>-t lib/tes_akhir/main.dart</code>)</td></tr><tr><td>8</td><td>List, grid, model</td><td><code class='inline'>flutter pub get</code> &rarr; <code class='inline'>flutter run -d edge</code></td></tr><tr><td>9</td><td>Navigasi &amp; event</td><td><code class='inline'>flutter pub get</code> &rarr; <code class='inline'>flutter run -d edge</code></td></tr><tr><td>10</td><td>Dialog, date picker, SnackBar</td><td><code class='inline'>flutter pub get</code> &rarr; <code class='inline'>flutter run -d edge</code></td></tr><tr><td>11</td><td>Audio &amp; video</td><td><code class='inline'>flutter pub add audioplayers video_player</code> &rarr; <code class='inline'>flutter pub get</code> &rarr; <code class='inline'>flutter run -d edge</code></td></tr></tbody></table><div class="note info"><b>Pola umum</b><br>Modul 5 tidak ada di folder praktikum, jadi tidak ada command khusus untuk modul tersebut. Semua modul 6&ndash;11 memakai pola yang sama: <b>pub get &rarr; run</b>; yang berbeda hanya dependency dan entrypoint.</div><h3 class="sub">9. Urutan live coding dari nol</h3><h4 class="mini">A. Dart CLI (Modul 1&ndash;4)</h4><div class="code-wrap"><div class="code-cap">Buat, masuk, jalankan</div><pre class="code">dart<span style="color: #F8F8F2"> </span>create<span style="color: #F8F8F2"> </span>-t<span style="color: #F8F8F2"> </span>console<span style="color: #F8F8F2"> </span>latihan_dppb
+<span style="color: #A6E22E">cd</span><span style="color: #F8F8F2"> </span>latihan_dppb
+dart<span style="color: #F8F8F2"> </span>run<span style="color: #F8F8F2"> </span>bin/latihan_dppb.dart
+</pre></div><h4 class="mini">B. Flutter biasa (Modul 6&ndash;10)</h4><div class="code-wrap"><div class="code-cap">Buat, masuk, ambil dependency, jalankan</div><pre class="code">flutter<span style="color: #F8F8F2"> </span>create<span style="color: #F8F8F2"> </span>ujian_dppb
+<span style="color: #A6E22E">cd</span><span style="color: #F8F8F2"> </span>ujian_dppb
+flutter<span style="color: #F8F8F2"> </span>pub<span style="color: #F8F8F2"> </span>get
+flutter<span style="color: #F8F8F2"> </span>run<span style="color: #F8F8F2"> </span>-d<span style="color: #F8F8F2"> </span>edge
+</pre></div><h4 class="mini">C. Flutter + audio/video (Modul 11)</h4><div class="code-wrap"><div class="code-cap">Tambah dependency lalu jalankan</div><pre class="code">flutter<span style="color: #F8F8F2"> </span>create<span style="color: #F8F8F2"> </span>ujian_transjakarta
+<span style="color: #A6E22E">cd</span><span style="color: #F8F8F2"> </span>ujian_transjakarta
+flutter<span style="color: #F8F8F2"> </span>pub<span style="color: #F8F8F2"> </span>add<span style="color: #F8F8F2"> </span>audioplayers<span style="color: #F8F8F2"> </span>video_player
+flutter<span style="color: #F8F8F2"> </span>pub<span style="color: #F8F8F2"> </span>get
+flutter<span style="color: #F8F8F2"> </span>run<span style="color: #F8F8F2"> </span>-d<span style="color: #F8F8F2"> </span>edge
+</pre></div><h4 class="mini">D. Setelah mengubah kode saat aplikasi berjalan</h4><table class=""><thead><tr><th>Perubahan</th><th>Aksi</th></tr></thead><tbody><tr><td>Mengubah tampilan / logika di <code class='inline'>lib/</code></td><td>Tekan <code class='inline'>r</code> (hot reload).</td></tr><tr><td>Mengubah <code class='inline'>initState</code>, state awal, atau struktur widget</td><td>Tekan <code class='inline'>R</code> (hot restart).</td></tr><tr><td>Mengubah <code class='inline'>pubspec.yaml</code> atau menambah asset</td><td>Tekan <code class='inline'>q</code>, lalu <code class='inline'>flutter pub get</code> dan <code class='inline'>flutter run</code> lagi.</td></tr><tr><td>Menambah package baru</td><td><code class='inline'>flutter pub add ...</code>, lalu restart aplikasi.</td></tr></tbody></table><div class="note tip"><b>Kebiasaan aman</b><br>Saat live coding, biasakan urutan: <b>tulis kode &rarr; simpan &rarr; r &rarr; cek error di terminal &rarr; perbaiki</b>. Jangan menunggu sampai semua fitur selesai baru dijalankan.</div><h3 class="sub">10. Error umum dan solusinya</h3><table class=""><thead><tr><th>Pesan error</th><th>Penyebab</th><th>Solusi</th></tr></thead><tbody><tr><td><code class='inline'>'flutter' is not recognized</code></td><td>Folder <code class='inline'>flutter\bin</code> belum ada di PATH.</td><td>Tambah ke PATH, buka terminal baru, cek <code class='inline'>where flutter</code>.</td></tr><tr><td><code class='inline'>No pubspec.yaml file found</code></td><td>Menjalankan command di folder yang salah.</td><td><code class='inline'>cd</code> ke root project yang punya <code class='inline'>pubspec.yaml</code>.</td></tr><tr><td><code class='inline'>No devices found</code></td><td>Tidak ada device aktif / web belum aktif.</td><td><code class='inline'>flutter devices</code>, <code class='inline'>flutter config --enable-web</code>, lalu <code class='inline'>flutter run -d edge</code>.</td></tr><tr><td><code class='inline'>Target file ... not found</code></td><td>Path <code class='inline'>-t</code> salah atau tidak dari root project.</td><td>Cek path relatif, jalankan dari root project.</td></tr><tr><td><code class='inline'>Because ... requires SDK version ...</code></td><td>Versi Flutter/Dart lebih rendah dari syarat package.</td><td><code class='inline'>flutter upgrade</code> atau turunkan constraint di pubspec.</td></tr><tr><td><code class='inline'>Unable to load asset</code></td><td>Asset belum didaftarkan / path salah.</td><td>Cek pubspec, <code class='inline'>flutter pub get</code>, restart aplikasi.</td></tr><tr><td><code class='inline'>MissingPluginException</code></td><td>Plugin belum terpasang di build yang berjalan.</td><td><code class='inline'>flutter clean</code>, <code class='inline'>flutter pub get</code>, jalankan ulang.</td></tr><tr><td><code class='inline'>Waiting for another flutter command...</code></td><td>Ada proses Flutter lain yang masih memegang lock.</td><td>Tutup terminal/IDE lain, hapus <code class='inline'>bin\cache\lockfile</code>.</td></tr><tr><td><code class='inline'>Address already in use</code></td><td>Port web dipakai proses lain.</td><td><code class='inline'>flutter run -d edge --web-port 8081</code> atau kill PID.</td></tr><tr><td><code class='inline'>Gradle build failed</code></td><td>JDK/Android SDK bermasalah atau cache rusak.</td><td><code class='inline'>flutter doctor -v</code>, <code class='inline'>flutter clean</code>, cek JDK.</td></tr><tr><td><code class='inline'>RenderFlex overflowed</code></td><td>Layout tidak muat (bukan error terminal).</td><td>Bungkus dengan <code class='inline'>Expanded</code>/<code class='inline'>Flexible</code>/<code class='inline'>SingleChildScrollView</code>.</td></tr></tbody></table><div class="note key"><b>Jurus pamungkas</b><br>Urutan penyelamatan saat error misterius: <b>flutter clean &rarr; flutter pub get &rarr; flutter run</b>. Kalau masih gagal, baca pesan error paling atas (bukan yang paling bawah), lalu <code class='inline'>flutter doctor -v</code>.</div><h3 class="sub">11. Quick reference semua command</h3><table class="compact"><thead><tr><th>Kebutuhan</th><th>Command</th></tr></thead><tbody><tr><td>Cek versi</td><td><code class='inline'>flutter --version</code></td></tr><tr><td>Cek kesehatan</td><td><code class='inline'>flutter doctor -v</code></td></tr><tr><td>Lihat device</td><td><code class='inline'>flutter devices</code></td></tr><tr><td>Buat proyek Flutter</td><td><code class='inline'>flutter create nama_project</code></td></tr><tr><td>Buat proyek Dart</td><td><code class='inline'>dart create -t console nama</code></td></tr><tr><td>Masuk folder</td><td><code class='inline'>cd nama_project</code></td></tr><tr><td>Ambil dependency</td><td><code class='inline'>flutter pub get</code></td></tr><tr><td>Tambah package</td><td><code class='inline'>flutter pub add nama_package</code></td></tr><tr><td>Jalankan Flutter</td><td><code class='inline'>flutter run -d edge</code></td></tr><tr><td>Pilih entrypoint</td><td><code class='inline'>flutter run -t lib/tes_akhir/main.dart</code></td></tr><tr><td>Jalankan Dart</td><td><code class='inline'>dart run nama_file.dart</code></td></tr><tr><td>Rapikan format</td><td><code class='inline'>dart format .</code></td></tr><tr><td>Cek error</td><td><code class='inline'>flutter analyze</code></td></tr><tr><td>Jalankan test</td><td><code class='inline'>flutter test</code></td></tr><tr><td>Bersihkan build</td><td><code class='inline'>flutter clean</code></td></tr><tr><td>Build APK</td><td><code class='inline'>flutter build apk --release</code></td></tr><tr><td>Build web</td><td><code class='inline'>flutter build web</code></td></tr></tbody></table>
+</body>
+</html>
